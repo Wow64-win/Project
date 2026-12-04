@@ -1,0 +1,155 @@
+================================================================================
+
+QR CODE STUDENT ATTENDANCE MONITORING SYSTEM
+
+================================================================================
+
+
+
+1. SYSTEM OVERVIEW
+
+--------------------------------------------------------------------------------
+
+Our system is a lightweight, offline-capable web application designed to automate 
+
+student registration and daily attendance tracking using QR codes. Instead of 
+
+relying solely on temporary browser storage, it bridges a web-based dashboard 
+
+with a local Node.js background helper so all attendance records and readable 
+
+text reports are automatically saved directly to the computer's local file 
+
+system (`Documents/Attendance_System`).
+
+
+
+2. CORE FUNCTIONAL FEATURES
+
+--------------------------------------------------------------------------------
+
+A. Student Registration & Input Validation
+
+   - Registers students with their Full Name, Student Number, Email Address, 
+
+     Course, and Year Level.
+
+   - Automatically checks for and blocks duplicate Student Numbers and 
+
+     duplicate Email Addresses to maintain data integrity.
+
+   - Automatically timestamps each registration with the exact date and time.
+
+
+
+B. Instant QR Code Generation & Download
+
+   - Generates a unique QR code encoded with the standardized format 
+
+     `STUDENT|<StudentID>` immediately upon registration.
+
+   - Displays the student's identifying details alongside the QR code and allows 
+
+     instant download as a PNG image (`Student_QR_Code.png`) for printing or 
+
+     mobile display.
+
+
+
+C. Offline Camera QR Attendance Scanner
+
+   - Uses an embedded, offline-ready camera scanner (`html5-qrcode.min.js`) 
+
+     that works without an internet connection once hosted locally.
+
+   - Validates scanned QR codes against the registered student database, 
+
+     rejects unregistered or invalid codes, and prevents duplicate "Present" 
+
+     entries on the same day.
+
+   - Includes a built-in scan cooldown to prevent accidental double-scanning.
+
+
+
+D. Real-Time Attendance Dashboard & Search
+
+   - Displays live summary counters for Total Registered Students and Students 
+
+     Present Today.
+
+   - Updates the attendance log table in real time and provides instant search 
+
+     filtering by Student ID, Name, or Course.
+
+   - Includes a live connection status banner confirming whether local folder 
+
+     synchronization is active.
+
+
+
+E. Automated Local File Persistence & Report Generation
+
+   - Replaces manual file export buttons with automatic background 
+
+     synchronization via a local Node.js server (`server.js`).
+
+   - Maintains a structured master database (`attendance_data.json`) alongside a 
+
+     browser `localStorage` backup so records persist across page refreshes 
+
+     and browser restarts.
+
+   - Automatically generates and updates three human-readable text reports in 
+
+     `Documents/Attendance_System` every time a student registers or scans in:
+
+       1. `registered_students.txt` — Master list of all registered students.
+
+       2. `present_today.txt`       — List of students scanned present today.
+
+       3. `absent_today.txt`        — Automatically calculated by comparing 
+
+                                      registered students against today's 
+
+                                      present scans.
+
+
+
+F. Multi-Page Interface & Cross-Platform Deployment
+
+   - Includes supporting informational pages (`index.html`, `About`) alongside 
+
+     the main operational dashboard (`Tech.html`).
+
+   - Designed to be platform-agnostic: runs identically on both Windows and 
+
+     Linux (e.g., Arch Linux) using one-click launch scripts (`.bat` and `.sh`) 
+
+     that start the local server and open the dashboard automatically.
+
+
+
+3. ARCHITECTURAL NOTES & SYSTEM SCOPE 
+
+--------------------------------------------------------------------------------
+
+- Why a Local Node.js Helper (`server.js`) is Used:
+
+  Standard web browsers restrict direct read/write access to local folders for 
+
+  security reasons, and camera APIs require a secure origin (`localhost`). 
+
+  Running `server.js` provides a secure `http://localhost:3000` environment 
+
+  and acts as a local I/O bridge to save files directly into `Documents`.
+
+- Local Deployment Scope:
+
+  The server runs locally on the host machine taking attendance, saving all 
+
+  reports directly to that machine's `Documents/Attendance_System` folder. 
+
+  Data can be backed up or transferred between machines by copying 
+
+  `attendance_data.json`.
