@@ -24,7 +24,7 @@ system (`Documents/Attendance_System`).
 
 
 
-2. CORE FUNCTIONAL FEATURES
+2. CORE FEATURES
 
 --------------------------------------------------------------------------------
 
