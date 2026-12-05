@@ -1,0 +1,19 @@
+run in windows simply click the windows start.bat 
+
+in linux 
+
+first find path by using this command 
+
+find ~ -name "start-attendance.sh" 2>/dev/null
+
+then use this format 
+
+cd /path/to/FINALS
+chmod +x start-attendance.sh
+./start-attendance.sh
+
+for example:
+
+cd /home/divadneas/Documents/Finals
+chmod +x start-attendance.sh
+./start-attendance.sh

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Attendance ID Scanner System</title>
+
+    <link rel="icon" type="image/jpeg" href="PICTURES/logo.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="Theme.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="NavbarContainer">
+
+            <a href="index.html#home" id="navbarlogo">
+                <img src="PICTURES/logo.jpg" alt="Smart Attendance System Logo" class="logo-img">
+            </a>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="navbar-item">
+                    <a href="index.html#home" class="navbar-links">Home</a>
+                </li>
+                <li class="navbar-item">
+                    <a href="Tech.html" class="navbar-links active" aria-current="page">Scanner</a>
+                </li>
+                <li class="navbar-item">
+                    <a href="index.html#about" class="navbar-links">About Us</a>
+                </li>
+                <li class="navbar-btn">
+                    <a href="index.html#contact" class="button">Contact</a>
+                </li>
+            </ul>
+
+            <button type="button" class="navbar__toggle" id="mobileMenu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbarMenu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+        </div>
+    </nav>
+
+    <header>
+        <h1>Student Attendance</h1>
+        <p>QR Code-Based Attendance System</p>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>Student Registration</h2>
+
+            <form id="registrationForm">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter full name" autocomplete="name" required>
+
+                <label for="studentNumber">Student Number</label>
+                <input type="text" id="studentNumber" name="studentNumber" placeholder="Enter student number" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter email address" autocomplete="email" required>
+
+                <label for="course">Course</label>
+                <select id="course" name="course" required>
+                    <option value="">Select Course</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Computer Science">Computer Science</option>
+                </select>
+
+                <label for="yearLevel">Year Level</label>
+                <select id="yearLevel" name="yearLevel" required>
+                    <option value="">Select Year Level</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                </select>
+
+                <button type="submit">Register Student</button>
+            </form>
+
+            <div id="qrSection" hidden>
+                <h3>Student QR Code</h3>
+                <div id="qrcode"></div>
+                <p id="qrStudentInfo"></p>
+                <button type="button" id="downloadQR">Download QR Code</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Scan Student QR Code</h2>
+            <div id="reader"></div>
+            <p id="scanResult" aria-live="polite">Scanner is ready.</p>
+        </section>
+
+        <section class="card">
+            <h2>Attendance Dashboard</h2>
+
+            <div class="dashboard">
+                <div class="stat-box">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Registered Students</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="presentToday">0</h3>
+                    <p>Present Today</p>
+                </div>
+            </div>
+
+            <label for="searchInput" class="sr-only">Search student</label>
+            <input type="search" id="searchInput" placeholder="Search student...">
+
+            <h3>Attendance Records</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Number</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Smart Attendance ID Scanner System</p>
+    </footer>
+
+    <script src="qrcode.min.js" defer></script>
+    <script src="html5-qrcode.min.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <script>
+        const mobileMenu = document.getElementById("mobileMenu");
+        const navbarMenu = document.getElementById("navbarMenu");
+
+        if (mobileMenu && navbarMenu) {
+            mobileMenu.addEventListener("click", function () {
+                const isOpen = mobileMenu.classList.toggle("open");
+                navbarMenu.classList.toggle("open");
+                mobileMenu.setAttribute("aria-expanded", String(isOpen));
+            });
+
+            document.querySelectorAll(".navbar-links, .navbar-btn a").forEach(link => {
+                link.addEventListener("click", function () {
+                    mobileMenu.classList.remove("open");
+                    navbarMenu.classList.remove("open");
+                    mobileMenu.setAttribute("aria-expanded", "false");
+                });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
